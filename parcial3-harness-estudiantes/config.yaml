@@ -2,13 +2,13 @@ team_id: "Angie, Nicolas"
 seed: 6089
 
 backend:
-  base_url: "http://32.199.161.18:8000"
+  base_url: "http://100.52.237.173:8000"
 
 aws:
   region: us-east-1
   kinesis_stream: taller-kinesis-sensores-636683574371
   raw_events_uri: "s3://taller-kinesis-636683574371-20261111/sensores/"
-  athena_workgroup: primary
+  athena_workgroup: bigdata-p3-b
   athena_database: airline_star
   athena_output: "s3://taller-kinesis-636683574371-20261111/athena-results/"
 

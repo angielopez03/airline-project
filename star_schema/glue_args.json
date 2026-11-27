@@ -1,0 +1,6 @@
+{
+  "--additional-python-modules": "pandas,pyarrow",
+  "--raw_events_uri": "s3://taller-kinesis-636683574371-20261111/sensores/",
+  "--database": "airline_star",
+  "--star_base_uri": "s3://taller-kinesis-636683574371-20261111/star"
+}

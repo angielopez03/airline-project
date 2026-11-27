@@ -1,0 +1,5 @@
+{
+  "Name": "pythonshell",
+  "PythonVersion": "3.9",
+  "ScriptLocation": "s3://taller-kinesis-636683574371-20261111/scripts/glue_star_job.py"
+}

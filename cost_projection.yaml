@@ -1,20 +1,27 @@
-assumptions: "Una EC2 t3.micro y un RDS db.t3.micro single-AZ activos durante el mes; EMR se ejecuta una vez y se termina automáticamente; Athena y S3 tienen bajo volumen."
+assumptions: "EC2 t3.micro y RDS db.t3.micro single-AZ activos todo el mes; Kinesis 1 shard provisionado por 120 h de testing; Firehose activo solo durante pruebas; Glue Python Shell ejecutado 5 veces por sesión de prueba (~40 s por ejecución); S3 con ~5 GB acumulados entre landing zone, star schema y resultados de Athena."
+
 line_items:
   - service: "RDS"
-    detail: "PostgreSQL db.t3.micro, single-AZ"
+    detail: "PostgreSQL db.t3.micro single-AZ para backend operacional (reservas, vuelos)"
     monthly_usd: 12.41
   - service: "EC2"
-    detail: "t3.micro para backend y frontend"
+    detail: "t3.micro para backend FastAPI y frontend estático, 24/7"
     monthly_usd: 7.59
-  - service: "S3"
-    detail: "CSV raw, Parquet curado y resultados Athena"
-    monthly_usd: 0.01
-  - service: "Athena"
-    detail: "Consultas del panel sobre Parquet"
-    monthly_usd: 0.01
   - service: "Kinesis"
-    detail: "Un shard provisionado; 200 horas de pruebas al mes (0.015 USD/shard-hora)"
+    detail: "1 shard provisionado, 120 h de existencia durante pruebas (0.015 USD/shard-hora)"
     monthly_usd: 3.00
-  - service: "EMR"
-    detail: "Una ejecución mensual con 3 x m4.large, 12 normalized instance-hours y terminación automática"
-    monthly_usd: 0.36
+  - service: "Glue Python Shell"
+    detail: "ETL landing→star, 5 ejecuciones × 40 s × 0.0625 DPU × 0.44 USD/DPU-hora"
+    monthly_usd: 0.15
+  - service: "Glue Data Catalog"
+    detail: "5 tablas (3 dims + 2 facts) y 3 particiones mensuales, sin costo directo"
+    monthly_usd: 0.00
+  - service: "S3"
+    detail: "Landing zone + star schema Parquet + resultados Athena, <5 GB"
+    monthly_usd: 0.15
+  - service: "Athena"
+    detail: "Queries del harness y validación propia, <1 GB escaneado total"
+    monthly_usd: 0.05
+  - service: "Firehose"
+    detail: "Entrega Kinesis→S3, ~20k eventos de replay por sesión, 16 archivos .gz"
+    monthly_usd: 0.05
